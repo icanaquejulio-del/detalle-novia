@@ -1,0 +1,517 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Para ti 🌻</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,700;1,500;1,700&family=Quicksand:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  /* ============================================================
+     🌻 PERSONALIZA AQUÍ
+     Cambia el nombre, los textos y la foto más abajo en el HTML.
+     ============================================================ */
+
+  :root {
+    --rose-50:  #fff6fa;
+    --rose-200: #ffd3e4;
+    --rose-400: #ff7fb0;
+    --rose-500: #ff5b96;
+    --rose-600: #e8407e;
+    --sun:      #f9b21a;
+    --sun-light:#ffd85e;
+    --plum:     #4a2038;
+    --plum-soft:#7d4a66;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html { -webkit-text-size-adjust: 100%; }
+
+  body {
+    min-height: 100vh;
+    min-height: 100dvh;
+    display: grid;
+    place-items: center;
+    padding: 44px 18px;
+    font-family: "Quicksand", system-ui, -apple-system, "Segoe UI", sans-serif;
+    color: var(--plum);
+    overflow-x: hidden;
+    background-color: #ffd6e7;
+    background-image:
+      radial-gradient(900px 520px at 10% 0%, rgba(255, 255, 255, .55) 0%, rgba(255, 255, 255, 0) 60%),
+      linear-gradient(165deg, rgba(255, 235, 244, .9) 0%, rgba(255, 205, 226, .86) 48%, rgba(255, 186, 214, .92) 100%),
+      url("assets/fondo-girasoles.jpg");
+    background-position: center, center, center;
+    background-size: cover, cover, cover;
+    background-repeat: no-repeat;
+    background-attachment: fixed, fixed, fixed;
+  }
+
+  /* Halos suaves de fondo */
+  .glow {
+    position: fixed;
+    border-radius: 50%;
+    filter: blur(70px);
+    pointer-events: none;
+    z-index: 0;
+  }
+  .glow--1 {
+    width: 440px; height: 440px;
+    top: -130px; left: -110px;
+    background: rgba(255, 255, 255, .9);
+  }
+  .glow--2 {
+    width: 400px; height: 400px;
+    bottom: -150px; right: -110px;
+    background: rgba(255, 110, 165, .45);
+  }
+  .glow--3 {
+    width: 300px; height: 300px;
+    bottom: -90px; left: 4%;
+    background: rgba(249, 178, 26, .22);
+  }
+
+  /* Girasoles y corazones flotando */
+  .floating {
+    position: fixed;
+    inset: 0;
+    overflow: hidden;
+    pointer-events: none;
+    z-index: 1;
+  }
+  .float-item {
+    position: absolute;
+    bottom: -90px;
+    opacity: 0;
+    animation: floatUp linear infinite;
+    will-change: transform, opacity;
+  }
+  .float-item svg { display: block; width: 100%; height: 100%; }
+  .float-item.is-heart {
+    color: var(--rose-500);
+    line-height: 1;
+    text-align: center;
+  }
+
+  @keyframes floatUp {
+    0%   { transform: translate3d(0, 0, 0) rotate(-8deg) scale(.85); opacity: 0; }
+    12%  { opacity: var(--op, .7); }
+    50%  { transform: translate3d(var(--drift, 30px), -52vh, 0) rotate(16deg) scale(1); }
+    88%  { opacity: var(--op, .7); }
+    100% { transform: translate3d(calc(var(--drift, 30px) * -0.7), -114vh, 0) rotate(-14deg) scale(.9); opacity: 0; }
+  }
+
+  /* ---------- Tarjeta principal ---------- */
+  .card {
+    position: relative;
+    z-index: 2;
+    width: min(560px, 100%);
+    padding: clamp(26px, 5vw, 44px) clamp(22px, 5vw, 46px) clamp(24px, 5vw, 40px);
+    text-align: center;
+    border-radius: 32px;
+    background: rgba(255, 255, 255, .6);
+    border: 1px solid rgba(255, 255, 255, .95);
+    box-shadow:
+      0 44px 90px -34px rgba(190, 40, 105, .5),
+      0 2px 0 rgba(255, 255, 255, .9) inset;
+    backdrop-filter: blur(18px) saturate(140%);
+    -webkit-backdrop-filter: blur(18px) saturate(140%);
+    animation: cardIn .9s cubic-bezier(.2, .8, .2, 1) both;
+  }
+
+  @keyframes cardIn {
+    from { opacity: 0; transform: translateY(26px) scale(.97); }
+    to   { opacity: 1; transform: translateY(0) scale(1); }
+  }
+
+  .card::after {
+    content: "";
+    position: absolute;
+    inset: 8px;
+    border-radius: 26px;
+    border: 1px solid rgba(255, 127, 176, .26);
+    pointer-events: none;
+  }
+
+  /* Girasoles decorativos detrás de la tarjeta */
+  .corner-flower {
+    position: absolute;
+    z-index: -1;
+    width: clamp(90px, 24vw, 140px);
+    height: clamp(90px, 24vw, 140px);
+    opacity: .9;
+    filter: drop-shadow(0 12px 18px rgba(180, 70, 110, .28));
+    animation: slowSpin 26s linear infinite;
+  }
+  .corner-flower.tl { top: -46px; left: -40px; }
+  .corner-flower.br { bottom: -52px; right: -38px; animation-direction: reverse; }
+
+  @keyframes slowSpin {
+    from { transform: rotate(0deg); }
+    to   { transform: rotate(360deg); }
+  }
+
+  /* Collage de fotos con la Hello Kitty */
+  .hero {
+    position: relative;
+    width: 100%;
+    margin: 6px auto 36px;
+    animation: fadeUp 1s cubic-bezier(.2, .8, .2, 1) both;
+  }
+
+  .hero-main {
+    display: block;
+    width: 100%;
+    aspect-ratio: 4 / 3;
+    object-fit: cover;
+    border-radius: 22px;
+    border: 6px solid #fff;
+    box-shadow:
+      0 26px 44px -24px rgba(160, 40, 90, .6),
+      0 4px 12px rgba(160, 40, 90, .12);
+    transform: rotate(-1.5deg);
+  }
+
+  .hero-polaroid {
+    position: absolute;
+    right: -8px;
+    bottom: -28px;
+    width: 33%;
+    aspect-ratio: 3 / 4;
+    object-fit: cover;
+    border: 6px solid #fff;
+    border-bottom-width: 18px;
+    border-radius: 12px;
+    box-shadow: 0 18px 32px -14px rgba(140, 40, 80, .55);
+    transform: rotate(5deg);
+  }
+
+  .hero-kitty {
+    position: absolute;
+    left: -16px;
+    bottom: -22px;
+    width: clamp(104px, 29vw, 150px);
+    filter: drop-shadow(0 14px 18px rgba(160, 40, 90, .38));
+    animation: kittyBob 4.5s ease-in-out infinite;
+    pointer-events: none;
+    user-select: none;
+  }
+
+  @keyframes kittyBob {
+    0%, 100% { transform: translateY(0) rotate(-2deg); }
+    50%      { transform: translateY(-6px) rotate(2deg); }
+  }
+
+  .eyebrow {
+    font-size: .72rem;
+    letter-spacing: .42em;
+    text-transform: uppercase;
+    font-weight: 700;
+    color: var(--rose-600);
+    opacity: .85;
+    margin-bottom: 10px;
+  }
+
+  h1 {
+    font-family: "Playfair Display", Georgia, serif;
+    font-style: italic;
+    font-weight: 700;
+    font-size: clamp(2.2rem, 8.5vw, 3.3rem);
+    line-height: 1.05;
+    letter-spacing: -.01em;
+    background: linear-gradient(180deg, #d62f72 0%, #ff6ea6 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    filter: drop-shadow(0 1px 0 rgba(255, 255, 255, .8));
+  }
+
+  .divider {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    margin: 18px 0 20px;
+  }
+  .divider::before,
+  .divider::after {
+    content: "";
+    height: 1px;
+    width: min(80px, 22vw);
+    background: linear-gradient(90deg, transparent, rgba(255, 91, 150, .55), transparent);
+  }
+  .divider svg {
+    width: 26px;
+    height: 26px;
+    animation: slowSpin 18s linear infinite;
+  }
+
+  .message {
+    font-size: clamp(1rem, 3.4vw, 1.1rem);
+    line-height: 1.75;
+    color: var(--plum-soft);
+    font-weight: 500;
+  }
+  .message strong { color: var(--rose-600); font-weight: 700; }
+
+  /* Botón */
+  .btn {
+    margin-top: 26px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    padding: 15px 30px;
+    font-family: inherit;
+    font-size: 1rem;
+    font-weight: 700;
+    color: #fff;
+    border: none;
+    border-radius: 999px;
+    cursor: pointer;
+    background: linear-gradient(135deg, #ff77a9 0%, #ff3d7f 55%, #e8407e 100%);
+    box-shadow:
+      0 16px 30px -12px rgba(232, 64, 126, .8),
+      0 2px 0 rgba(255, 255, 255, .35) inset;
+    transition: transform .25s ease, box-shadow .25s ease, filter .25s ease;
+  }
+  .btn:hover {
+    transform: translateY(-3px) scale(1.02);
+    box-shadow: 0 22px 40px -14px rgba(232, 64, 126, .85);
+    filter: saturate(115%);
+  }
+  .btn:active { transform: translateY(-1px) scale(.99); }
+  .btn:focus-visible { outline: 3px solid rgba(255, 255, 255, .9); outline-offset: 3px; }
+
+  /* Nota oculta que se despliega */
+  .note-wrap {
+    display: grid;
+    grid-template-rows: 0fr;
+    transition: grid-template-rows .65s cubic-bezier(.2, .8, .2, 1);
+  }
+  .note-wrap.open { grid-template-rows: 1fr; }
+  .note-inner { overflow: hidden; }
+  .note {
+    margin-top: 24px;
+    padding: 22px 20px;
+    border-radius: 18px;
+    background: rgba(255, 255, 255, .68);
+    border: 1px dashed rgba(255, 91, 150, .5);
+    text-align: left;
+  }
+  .note p {
+    font-size: .98rem;
+    line-height: 1.7;
+    color: var(--plum-soft);
+    font-weight: 500;
+  }
+  .note p + p { margin-top: 12px; }
+  .note .firma {
+    margin-top: 16px;
+    font-family: "Playfair Display", Georgia, serif;
+    font-style: italic;
+    font-size: 1.15rem;
+    color: var(--rose-600);
+    text-align: right;
+  }
+
+  .footer {
+    margin-top: 24px;
+    font-size: .78rem;
+    letter-spacing: .16em;
+    text-transform: uppercase;
+    color: rgba(74, 32, 56, .5);
+    font-weight: 600;
+  }
+
+  /* Aparición escalonada */
+  .reveal { animation: fadeUp .8s cubic-bezier(.2, .8, .2, 1) both; }
+  .d1 { animation-delay: .15s; }
+  .d2 { animation-delay: .3s; }
+  .d3 { animation-delay: .45s; }
+  .d4 { animation-delay: .6s; }
+  .d5 { animation-delay: .75s; }
+
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(14px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+
+  @media (max-width: 480px) {
+    body {
+      background-attachment: scroll, scroll, scroll;
+    }
+    .card { padding-left: 18px; padding-right: 18px; }
+    .hero-main { border-width: 5px; border-radius: 18px; }
+    .hero-polaroid {
+      width: 35%;
+      right: -4px;
+      bottom: -22px;
+      border-width: 4px;
+      border-bottom-width: 14px;
+    }
+    .hero-kitty { left: -8px; bottom: -16px; width: clamp(96px, 30vw, 130px); }
+    .corner-flower.br { width: 96px; height: 96px; bottom: -42px; right: -26px; }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+      animation-duration: .001ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: .001ms !important;
+    }
+    .floating { display: none; }
+  }
+</style>
+</head>
+<body>
+
+  <!-- ===== Dibujos reutilizables (girasol y Hello Kitty) ===== -->
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+    <defs>
+      <symbol id="sunflower" viewBox="0 0 100 100">
+        <g fill="#f9b21a">
+          <ellipse cx="50" cy="19" rx="8.5" ry="17"/>
+          <ellipse cx="50" cy="19" rx="8.5" ry="17" transform="rotate(30 50 50)"/>
+          <ellipse cx="50" cy="19" rx="8.5" ry="17" transform="rotate(60 50 50)"/>
+          <ellipse cx="50" cy="19" rx="8.5" ry="17" transform="rotate(90 50 50)"/>
+          <ellipse cx="50" cy="19" rx="8.5" ry="17" transform="rotate(120 50 50)"/>
+          <ellipse cx="50" cy="19" rx="8.5" ry="17" transform="rotate(150 50 50)"/>
+          <ellipse cx="50" cy="19" rx="8.5" ry="17" transform="rotate(180 50 50)"/>
+          <ellipse cx="50" cy="19" rx="8.5" ry="17" transform="rotate(210 50 50)"/>
+          <ellipse cx="50" cy="19" rx="8.5" ry="17" transform="rotate(240 50 50)"/>
+          <ellipse cx="50" cy="19" rx="8.5" ry="17" transform="rotate(270 50 50)"/>
+          <ellipse cx="50" cy="19" rx="8.5" ry="17" transform="rotate(300 50 50)"/>
+          <ellipse cx="50" cy="19" rx="8.5" ry="17" transform="rotate(330 50 50)"/>
+        </g>
+        <g fill="#f0a10c">
+          <ellipse cx="50" cy="26" rx="6" ry="11" transform="rotate(15 50 50)"/>
+          <ellipse cx="50" cy="26" rx="6" ry="11" transform="rotate(45 50 50)"/>
+          <ellipse cx="50" cy="26" rx="6" ry="11" transform="rotate(75 50 50)"/>
+          <ellipse cx="50" cy="26" rx="6" ry="11" transform="rotate(105 50 50)"/>
+          <ellipse cx="50" cy="26" rx="6" ry="11" transform="rotate(135 50 50)"/>
+          <ellipse cx="50" cy="26" rx="6" ry="11" transform="rotate(165 50 50)"/>
+          <ellipse cx="50" cy="26" rx="6" ry="11" transform="rotate(195 50 50)"/>
+          <ellipse cx="50" cy="26" rx="6" ry="11" transform="rotate(225 50 50)"/>
+          <ellipse cx="50" cy="26" rx="6" ry="11" transform="rotate(255 50 50)"/>
+          <ellipse cx="50" cy="26" rx="6" ry="11" transform="rotate(285 50 50)"/>
+          <ellipse cx="50" cy="26" rx="6" ry="11" transform="rotate(315 50 50)"/>
+          <ellipse cx="50" cy="26" rx="6" ry="11" transform="rotate(345 50 50)"/>
+        </g>
+        <circle cx="50" cy="50" r="22" fill="#5d3418"/>
+        <circle cx="50" cy="50" r="15" fill="#7a4520"/>
+        <g fill="#3f2210">
+          <circle cx="45" cy="45" r="1.8"/><circle cx="52" cy="43" r="1.8"/>
+          <circle cx="57" cy="49" r="1.8"/><circle cx="48" cy="52" r="1.8"/>
+          <circle cx="55" cy="56" r="1.8"/><circle cx="43" cy="55" r="1.8"/>
+          <circle cx="50" cy="49" r="1.8"/>
+        </g>
+      </symbol>
+    </defs>
+  </svg>
+
+  <div class="glow glow--1"></div>
+  <div class="glow glow--2"></div>
+  <div class="glow glow--3"></div>
+  <div class="floating" id="floating" aria-hidden="true"></div>
+
+  <main class="card">
+    <!-- Collage de fotos -->
+    <div class="hero">
+      <img class="hero-main" src="assets/girasol-3.jpg" alt="Campo de girasoles">
+      <img class="hero-kitty" src="assets/hello-kitty.png" alt="Hello Kitty">
+      <img class="hero-polaroid" src="assets/girasol-2.jpg" alt="Girasol de cerca">
+    </div>
+
+    <!-- Girasol decorativo -->
+    <svg class="corner-flower br" aria-hidden="true"><use href="#sunflower"/></svg>
+
+    <p class="eyebrow reveal d1">Para ti, mi amor</p>
+    <h1 class="reveal d1">Te amo</h1>
+
+    <div class="divider reveal d2">
+      <svg aria-hidden="true"><use href="#sunflower"/></svg>
+    </div>
+
+    <p class="message reveal d3">
+      Como los girasoles siempre buscan el sol,
+      yo siempre termino buscándote a ti.
+      Eres mi lugar favorito, mi risa de cada día
+      y la persona con la que quiero quedarme.
+    </p>
+
+    <button class="btn reveal d4" id="openBtn" type="button" aria-expanded="false" aria-controls="nota">
+      Tengo algo más que decirte 💌
+    </button>
+
+    <div class="note-wrap" id="nota">
+      <div class="note-inner">
+        <div class="note">
+          <p>
+            Si pudiera pedir un deseo, pediría mil vidas para poder
+            elegirte mil veces. Porque contigo todo
+            se vuelve bonito.
+          </p>
+          <p>
+            Te amo hoy, mañana y todos los días que me queden. 🌻
+          </p>
+          <p class="firma">Siempre tuyo</p>
+        </div>
+      </div>
+    </div>
+
+    <p class="footer reveal d5">Hecho con ♥ solo para ti</p>
+  </main>
+
+  <script>
+    // Botón que despliega la nota
+    const btn = document.getElementById('openBtn');
+    const nota = document.getElementById('nota');
+
+    btn.addEventListener('click', () => {
+      const open = nota.classList.toggle('open');
+      btn.setAttribute('aria-expanded', open);
+      btn.textContent = open ? 'Te amoo 💗' : 'Tengo algo más que decirte 💌';
+    });
+
+    // Girasoles y corazones flotando
+    const contenedor = document.getElementById('floating');
+    const TOTAL = 20;
+
+    function crearGirasol() {
+      const el = document.createElement('div');
+      el.className = 'float-item';
+      const tam = 22 + Math.random() * 44;
+      el.style.width = tam + 'px';
+      el.style.height = tam + 'px';
+      el.innerHTML = '<svg viewBox="0 0 100 100" aria-hidden="true"><use href="#sunflower"/></svg>';
+      return el;
+    }
+
+    function crearCorazon() {
+      const el = document.createElement('div');
+      el.className = 'float-item is-heart';
+      const tam = 10 + Math.random() * 20;
+      el.style.fontSize = tam + 'px';
+      el.textContent = Math.random() > 0.5 ? '♥' : '♡';
+      return el;
+    }
+
+    for (let i = 0; i < TOTAL; i++) {
+      const esGirasol = i % 3 !== 2; // mayoría girasoles, algunos corazones
+      const el = esGirasol ? crearGirasol() : crearCorazon();
+
+      el.style.left = (Math.random() * 100) + '%';
+      el.style.animationDuration = (11 + Math.random() * 11).toFixed(1) + 's';
+      el.style.animationDelay = (-Math.random() * 22).toFixed(1) + 's';
+      el.style.setProperty('--drift', (Math.random() * 120 - 60).toFixed(0) + 'px');
+      el.style.setProperty('--op', (0.25 + Math.random() * 0.5).toFixed(2));
+      el.style.opacity = 0;
+
+      contenedor.appendChild(el);
+    }
+  </script>
+</body>
+</html>
