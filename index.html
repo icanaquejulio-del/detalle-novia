@@ -2,7 +2,8 @@
 <html lang="es">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="theme-color" content="#ffd0e3">
 <title>Para ti 🌻</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -27,17 +28,24 @@
 
   * { box-sizing: border-box; margin: 0; padding: 0; }
 
-  html { -webkit-text-size-adjust: 100%; }
+  img { display: block; max-width: 100%; }
+
+  html {
+    -webkit-text-size-adjust: 100%;
+    overflow-x: hidden;
+    -webkit-tap-highlight-color: transparent;
+  }
 
   body {
     min-height: 100vh;
     min-height: 100dvh;
     display: grid;
     place-items: center;
-    padding: 44px 18px;
+    padding: clamp(20px, 5vw, 44px) clamp(12px, 4vw, 18px) calc(28px + env(safe-area-inset-bottom));
     font-family: "Quicksand", system-ui, -apple-system, "Segoe UI", sans-serif;
     color: var(--plum);
     overflow-x: hidden;
+    overflow-wrap: break-word;
     background-color: #ffd6e7;
     background-image:
       radial-gradient(900px 520px at 10% 0%, rgba(255, 255, 255, .55) 0%, rgba(255, 255, 255, 0) 60%),
@@ -145,7 +153,6 @@
     filter: drop-shadow(0 12px 18px rgba(180, 70, 110, .28));
     animation: slowSpin 26s linear infinite;
   }
-  .corner-flower.tl { top: -46px; left: -40px; }
   .corner-flower.br { bottom: -52px; right: -38px; animation-direction: reverse; }
 
   @keyframes slowSpin {
@@ -225,6 +232,7 @@
     -webkit-background-clip: text;
     background-clip: text;
     color: transparent;
+    -webkit-text-fill-color: transparent;
     filter: drop-shadow(0 1px 0 rgba(255, 255, 255, .8));
   }
 
@@ -277,10 +285,12 @@
       0 2px 0 rgba(255, 255, 255, .35) inset;
     transition: transform .25s ease, box-shadow .25s ease, filter .25s ease;
   }
-  .btn:hover {
-    transform: translateY(-3px) scale(1.02);
-    box-shadow: 0 22px 40px -14px rgba(232, 64, 126, .85);
-    filter: saturate(115%);
+  @media (hover: hover) and (pointer: fine) {
+    .btn:hover {
+      transform: translateY(-3px) scale(1.02);
+      box-shadow: 0 22px 40px -14px rgba(232, 64, 126, .85);
+      filter: saturate(115%);
+    }
   }
   .btn:active { transform: translateY(-1px) scale(.99); }
   .btn:focus-visible { outline: 3px solid rgba(255, 255, 255, .9); outline-offset: 3px; }
@@ -339,21 +349,78 @@
     to   { opacity: 1; transform: translateY(0); }
   }
 
-  @media (max-width: 480px) {
-    body {
-      background-attachment: scroll, scroll, scroll;
+  /* ---------- Ajustes para pantallas táctiles y móviles ---------- */
+  @media (max-width: 820px), (hover: none) {
+    body { background-attachment: scroll, scroll, scroll; }
+    .card {
+      background: rgba(255, 255, 255, .72);
+      backdrop-filter: blur(10px) saturate(130%);
+      -webkit-backdrop-filter: blur(10px) saturate(130%);
     }
-    .card { padding-left: 18px; padding-right: 18px; }
-    .hero-main { border-width: 5px; border-radius: 18px; }
+    .glow { filter: blur(54px); }
+  }
+
+  @media (max-width: 560px) {
+    body { padding: 20px 12px calc(24px + env(safe-area-inset-bottom)); }
+
+    .card {
+      width: 100%;
+      padding: 18px 15px 22px;
+      border-radius: 24px;
+    }
+    .card::after { inset: 6px; border-radius: 18px; }
+
+    .hero { margin: 2px auto 34px; }
+    .hero-main {
+      border-width: 5px;
+      border-radius: 16px;
+      transform: rotate(-1deg);
+    }
     .hero-polaroid {
-      width: 35%;
-      right: -4px;
-      bottom: -22px;
+      width: 32%;
+      right: -2px;
+      bottom: -18px;
       border-width: 4px;
-      border-bottom-width: 14px;
+      border-bottom-width: 13px;
+      border-radius: 9px;
+      transform: rotate(4deg);
     }
-    .hero-kitty { left: -8px; bottom: -16px; width: clamp(96px, 30vw, 130px); }
-    .corner-flower.br { width: 96px; height: 96px; bottom: -42px; right: -26px; }
+    .hero-kitty {
+      width: clamp(88px, 26vw, 118px);
+      left: -6px;
+      bottom: -12px;
+    }
+
+    .eyebrow { font-size: .66rem; letter-spacing: .3em; margin-bottom: 8px; }
+    h1 { font-size: clamp(2rem, 8.6vw, 2.65rem); }
+
+    .divider { margin: 14px 0 16px; gap: 10px; }
+    .divider svg { width: 22px; height: 22px; }
+
+    .message { font-size: 1rem; line-height: 1.68; }
+
+    .btn {
+      margin-top: 22px;
+      width: 100%;
+      padding: 16px 18px;
+      font-size: .96rem;
+      line-height: 1.3;
+    }
+
+    .note { margin-top: 18px; padding: 18px 15px; border-radius: 14px; }
+    .note p { font-size: .95rem; line-height: 1.65; }
+
+    .footer { margin-top: 20px; font-size: .72rem; letter-spacing: .12em; }
+
+    .corner-flower.br { display: none; }
+  }
+
+  @media (max-width: 380px) {
+    .hero-kitty { width: 82px; }
+    .hero-polaroid { width: 30%; }
+    .eyebrow { font-size: .62rem; letter-spacing: .22em; }
+    .message { font-size: .94rem; }
+    .btn { font-size: .9rem; padding: 15px 14px; }
   }
 
   @media (prefers-reduced-motion: reduce) {
@@ -473,17 +540,18 @@
     btn.addEventListener('click', () => {
       const open = nota.classList.toggle('open');
       btn.setAttribute('aria-expanded', open);
-      btn.textContent = open ? 'Te amoo 💗' : 'Tengo algo más que decirte 💌';
+      btn.textContent = open ? 'Te amo 💗' : 'Tengo algo más que decirte 💌';
     });
 
     // Girasoles y corazones flotando
     const contenedor = document.getElementById('floating');
-    const TOTAL = 20;
+    const esMovil = window.matchMedia('(max-width: 600px)').matches;
+    const TOTAL = esMovil ? 12 : 20;
 
     function crearGirasol() {
       const el = document.createElement('div');
       el.className = 'float-item';
-      const tam = 22 + Math.random() * 44;
+      const tam = (esMovil ? 16 : 22) + Math.random() * (esMovil ? 30 : 44);
       el.style.width = tam + 'px';
       el.style.height = tam + 'px';
       el.innerHTML = '<svg viewBox="0 0 100 100" aria-hidden="true"><use href="#sunflower"/></svg>';
@@ -493,7 +561,7 @@
     function crearCorazon() {
       const el = document.createElement('div');
       el.className = 'float-item is-heart';
-      const tam = 10 + Math.random() * 20;
+      const tam = (esMovil ? 9 : 10) + Math.random() * (esMovil ? 13 : 20);
       el.style.fontSize = tam + 'px';
       el.textContent = Math.random() > 0.5 ? '♥' : '♡';
       return el;
