@@ -627,7 +627,7 @@
 
       <div class="more">
         <button class="btn" id="openBtn" type="button" aria-expanded="false" aria-controls="nota">
-          Hay algo más que quiero decirte 💌
+          Te amo, y hay algo más que decirte 💌
         </button>
 
         <div class="note-wrap" id="nota">
@@ -681,7 +681,7 @@
     btn.addEventListener('click', () => {
       const abierto = nota.classList.toggle('open');
       btn.setAttribute('aria-expanded', abierto);
-      btn.textContent = abierto ? 'Te amo 💗' : 'Hay algo más que quiero decirte 💌';
+      btn.textContent = abierto ? 'Te amo 💗' : 'Te amo, y hay algo más que decirte 💌';
       if (abierto) {
         setTimeout(() => nota.scrollIntoView({ behavior: 'smooth', block: 'nearest' }), 350);
       }
